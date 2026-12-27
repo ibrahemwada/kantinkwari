@@ -1,0 +1,6 @@
+{
+  "name": "KANTINKWARI",
+  "description": "Kasuwar auduga da yadudduka ta Kwari Market, Kano — aika bukata ka samu amsa daga masu sayarwa da aka tabbatar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

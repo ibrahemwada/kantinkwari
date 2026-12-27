@@ -1,0 +1,988 @@
+KANTINKWARI — MASTER SOFTWARE DEVELOPMENT PROMPT
+
+1. PROJECT IDENTITY
+
+Application name: KANTINKWARI
+
+Product category: Textile discovery and request-response marketplace.
+
+Initial location: Kwari Market, Kano State, Nigeria.
+
+Primary technology: Supabase and PostgreSQL.
+
+Product vision
+
+Build KANTINKWARI, a digital textile marketplace that connects fabric buyers with textile traders, retailers and wholesalers across physical markets.
+
+KANTINKWARI solves a practical problem: buyers often know the fabric they want but do not know which shop sells it, where the shop is located or which trader has it available.
+
+Instead of forcing buyers to search through hundreds of shops individually, KANTINKWARI allows them to submit a request describing what they need, including a reference photograph.
+
+The platform then identifies relevant textile shops and allows verified sellers to respond with:
+
+- Exact fabric matches.
+- Similar alternatives.
+- Product photographs.
+- Prices.
+- Available quantities.
+- Additional information.
+
+KANTINKWARI is fundamentally a request-and-response marketplace, not a conventional e-commerce platform.
+
+The initial focus is Kwari Market in Kano, but the architecture must support expansion into other markets, cities and states.
+
+---
+
+2. DEVELOPMENT RESPONSIBILITY
+
+I will independently handle the UI/UX design and frontend presentation.
+
+Your responsibility is to build the functional technology behind the application.
+
+Do not redesign, replace or unnecessarily modify my existing UI.
+
+Concentrate on:
+
+- Backend architecture.
+- Database design.
+- Supabase integration.
+- Authentication.
+- Business logic.
+- API development.
+- Data validation.
+- User permissions.
+- Storage.
+- Notifications.
+- Marketplace matching.
+- Security.
+- Performance.
+- Testing.
+
+Inspect the existing project before making changes.
+
+Understand the existing frontend structure, components, routes and data requirements.
+
+Integrate your implementation into the existing project without breaking working functionality.
+
+Do not create a separate application or duplicate existing functionality.
+
+---
+
+3. TECHNOLOGY ARCHITECTURE
+
+Use the following architecture:
+
+- Supabase Authentication.
+- PostgreSQL database.
+- Supabase Storage.
+- Supabase Edge Functions.
+- Row Level Security (RLS).
+- Supabase Realtime where necessary.
+- Secure server-side operations.
+- REST or Supabase client integrations as appropriate.
+
+The application should support Android and web clients through one consistent backend.
+
+Requirements:
+
+1. Use database migrations for schema changes.
+2. Use proper foreign keys and database constraints.
+3. Add indexes for frequently queried columns.
+4. Implement secure access policies.
+5. Keep sensitive credentials on the server.
+6. Never expose service-role keys in frontend code.
+7. Avoid unnecessary database requests.
+8. Implement pagination for large datasets.
+9. Support unstable Nigerian mobile networks.
+10. Make the system modular and maintainable.
+
+---
+
+4. USER TYPES AND PERMISSIONS
+
+Implement the following user categories.
+
+A. Buyers
+
+Buyers are people looking for textile materials.
+
+They should be able to:
+
+- Submit a textile request without registering.
+- Upload reference images.
+- Describe the fabric they need.
+- Select textile categories.
+- Select market and location preferences.
+- Specify colour, pattern and material.
+- Enter quantity requirements.
+- Specify measurement units.
+- Receive seller responses.
+- Compare available offers.
+- Identify exact matches and alternatives.
+- Select their preferred seller.
+- Access the selected seller's contact information.
+- Initiate WhatsApp communication.
+
+Buyers should not be required to create an account before submitting a request.
+
+Implement secure guest-request access so buyers can retrieve and manage their requests without registration.
+
+B. Sellers
+
+Sellers are textile retailers, wholesalers and shop owners.
+
+They must register before participating.
+
+They should be able to:
+
+- Register an account.
+- Register or claim an existing shop.
+- Create a business profile.
+- Select textile categories.
+- Identify their physical market location.
+- Submit verification information.
+- Receive matching buyer requests.
+- Respond to requests.
+- Upload product images.
+- Submit prices and quantities.
+- Provide exact matches or similar alternatives.
+- Update or withdraw responses.
+- Receive notifications.
+- Manage their shop information.
+
+Only verified active sellers should be allowed to respond to buyer requests.
+
+C. Contributors
+
+Contributors help build the KANTINKWARI shop directory.
+
+They should be able to:
+
+- Add existing physical textile shops.
+- Provide shop names.
+- Identify market locations.
+- Specify streets and market sections.
+- Associate shops with textile categories.
+- Add available public business information.
+- Submit supporting shop photographs where appropriate.
+
+IMPORTANT:
+
+Adding a shop does not make the contributor its owner.
+
+A contributor must never automatically receive ownership rights, seller privileges or access to the shop's management functions.
+
+Track contribution history separately from shop ownership.
+
+---
+
+5. SHOP DIRECTORY AND OWNERSHIP MANAGEMENT
+
+The shop directory is one of KANTINKWARI's most important components.
+
+Build it as a centralized directory of physical textile businesses.
+
+Every shop should have a unique identifier.
+
+Support the following statuses:
+
+- Listed.
+- Unclaimed.
+- Claimed.
+- Pending verification.
+- Verified.
+- Rejected.
+- Suspended.
+
+Shop ownership and verification must be tracked separately.
+
+A. Listed and unclaimed shops
+
+A contributor may add a shop that has not yet registered on KANTINKWARI.
+
+This creates a directory record.
+
+The shop should be visible within the marketplace's discovery infrastructure.
+
+Special unclaimed-shop functionality
+
+This is a critical business requirement.
+
+When a buyer submits a textile request, KANTINKWARI should identify relevant shops using:
+
+- Textile category.
+- Market location.
+- Street or market section.
+- Other relevant shop information.
+
+Unclaimed shops must be included in the request-discovery and marketplace-coverage system.
+
+However, unclaimed shops must not be treated as active sellers.
+
+They cannot:
+
+- Submit offers.
+- Respond to requests.
+- Contact buyers.
+- Access seller dashboards or management functions.
+- Receive ownership rights through their contributor.
+
+Track relevant request-to-shop associations separately from actual seller responses.
+
+This allows KANTINKWARI to build market coverage before every trader joins the platform.
+
+B. Shop claiming
+
+The actual owner of an existing shop should be able to search the directory and claim their business.
+
+Implement the following process:
+
+1. Search for an existing shop.
+2. Submit an ownership claim.
+3. Verify the owner's phone number.
+4. Provide ownership information.
+5. Submit GPS/location evidence.
+6. Upload any additional required evidence.
+7. Submit for administrator review.
+8. Administrator approves or rejects the claim.
+9. Approved ownership is associated with the verified user account.
+
+Prevent unauthorized ownership transfers.
+
+Prevent duplicate active ownership claims.
+
+Do not allow contributors to approve their own claims.
+
+GPS evidence supports the verification process but must not automatically prove ownership.
+
+C. Shop verification
+
+Implement a separate verification workflow.
+
+Administrators should be able to:
+
+- Review shop information.
+- Review ownership claims.
+- Review GPS evidence.
+- Review supporting documents.
+- Approve verification.
+- Reject verification.
+- Request additional information.
+- Suspend fraudulent or suspicious shops.
+
+Only verified and eligible sellers can respond to buyer requests.
+
+Maintain complete verification history.
+
+---
+
+6. BUYER REQUEST SYSTEM
+
+This is the heart of KANTINKWARI.
+
+Create a robust textile request engine.
+
+A buyer should be able to describe what they want without knowing the technical name of the fabric.
+
+Each request should support:
+
+- Unique request ID.
+- Private buyer contact information.
+- Optional buyer name.
+- Textile category.
+- Fabric name, if known.
+- Description.
+- Reference photographs.
+- Colour.
+- Design or pattern.
+- Material.
+- Quantity.
+- Measurement unit.
+- Preferred market.
+- Preferred location.
+- Preferred street or section.
+- Additional instructions.
+- Creation date.
+- Expiry date.
+- Request status.
+
+Allow flexible requests.
+
+Not every field should be compulsory.
+
+Request statuses
+
+Implement:
+
+- Draft.
+- Published.
+- Matching.
+- Responses received.
+- Seller selected.
+- Fulfilled.
+- Cancelled.
+- Expired.
+
+A single request can receive multiple responses.
+
+Buyers should be able to review all eligible responses before selecting a seller.
+
+Implement request expiry and prevent inappropriate responses to closed requests.
+
+Add protection against spam, repeated submissions and automated abuse.
+
+---
+
+7. SELLER-REQUEST MATCHING ENGINE
+
+Develop a backend matching engine.
+
+When a buyer submits a request, the system should search the shop directory and identify relevant shops.
+
+Use these matching factors:
+
+1. Textile category.
+2. Subcategory.
+3. Market.
+4. Market section.
+5. Street.
+6. Shop location.
+7. Shop status.
+8. Seller verification status.
+9. Seller availability.
+
+Matching classifications
+
+The engine must distinguish between:
+
+Verified active shops: Eligible to receive actionable requests and submit offers.
+
+Claimed but unverified shops: Can be tracked for discovery and verification purposes but cannot submit offers.
+
+Unclaimed shops: Can be associated with relevant requests for market coverage but cannot submit offers or contact buyers.
+
+Do not confuse a shop being matched with a shop submitting an actual response.
+
+Create a dedicated request_matches table to record matching results.
+
+Prevent duplicate matches for the same shop and request.
+
+Allow the matching engine to be extended later with more advanced fabric description, image and similarity matching.
+
+For the first version, prioritize reliable category and geographical matching instead of requiring expensive AI services.
+
+---
+
+8. SELLER RESPONSE SYSTEM
+
+Verified sellers should be able to respond to relevant requests.
+
+Each response must contain:
+
+- Unique response ID.
+- Request ID.
+- Shop ID.
+- Seller ID.
+- Fabric description.
+- Product photograph.
+- Match classification.
+- Price.
+- Price unit.
+- Available quantity.
+- Additional message.
+- Creation timestamp.
+- Response status.
+
+Match classification
+
+Allow:
+
+- Exact match.
+- Similar alternative.
+
+Response management
+
+Sellers should be able to:
+
+- Submit responses.
+- Update responses.
+- Withdraw responses.
+- View their response history.
+- Receive notifications about buyer decisions.
+
+Response statuses should include:
+
+- Submitted.
+- Updated.
+- Withdrawn.
+- Selected.
+- Not selected.
+
+A seller cannot respond to an unrelated request or a request they are not authorized to access.
+
+One seller should not create unlimited duplicate responses to the same request.
+
+---
+
+9. BUYER ANONYMITY AND CONTACT PROTECTION
+
+Privacy must be built into the database and backend, not merely hidden in the UI.
+
+Before a buyer selects a seller:
+
+- Sellers can view the relevant request.
+- Sellers can view reference photographs.
+- Sellers can submit offers.
+- Sellers cannot access buyer phone numbers.
+- Sellers cannot access private buyer details.
+- Sellers cannot initiate direct contact with the buyer.
+
+After a buyer selects a seller:
+
+- The selected seller becomes the preferred contact.
+- The buyer can access the seller's business contact information.
+- The buyer can initiate WhatsApp communication.
+- The selected seller can receive buyer contact details only under the permitted consent and privacy rules.
+
+Other sellers must not receive the buyer's private information.
+
+Implement server-side authorization for contact-information release.
+
+Record selection events and contact-access events.
+
+Use secure guest access tokens to protect buyer requests.
+
+---
+
+10. NOTIFICATION SYSTEM
+
+Build a centralized notification system.
+
+WhatsApp is the preferred communication channel, particularly for the Nigerian market.
+
+Also support in-app notifications.
+
+Buyer notifications
+
+Notify buyers when:
+
+- A seller responds.
+- A new offer is available.
+- A seller updates an offer.
+- Their request is nearing expiry.
+- Their request is fulfilled or cancelled.
+
+Seller notifications
+
+Notify sellers when:
+
+- A new relevant request is published.
+- A buyer selects their offer.
+- Their shop claim is approved.
+- Their verification is rejected.
+- Additional verification information is required.
+
+Administrator notifications
+
+Notify administrators when:
+
+- A shop is added.
+- A shop is claimed.
+- A verification application is submitted.
+- Suspicious ownership activity occurs.
+- A shop is reported.
+- Potential duplicate records are detected.
+
+Implement:
+
+- Notification preferences.
+- Delivery status.
+- Retry mechanisms.
+- Notification history.
+- Delivery logs.
+
+Use an appropriate WhatsApp Business API integration.
+
+Keep all API credentials secure on the server.
+
+Do not assume a message was delivered simply because an API request was submitted.
+
+If WhatsApp is unavailable, retain the notification in the database for alternative delivery.
+
+---
+
+11. MARKET AND TEXTILE CATEGORY MANAGEMENT
+
+Build a configurable market and textile taxonomy.
+
+Do not hardcode categories throughout the application.
+
+Textile categories
+
+Support:
+
+- Main categories.
+- Subcategories.
+- Fabric names.
+- Fabric descriptions.
+- Colours.
+- Patterns.
+- Materials.
+
+Administrators should be able to add, update and deactivate categories.
+
+Location hierarchy
+
+Implement:
+
+Country → State → City → Market → Market Section/Street → Shop.
+
+Initially configure:
+
+- Country: Nigeria.
+- State: Kano State.
+- City: Kano.
+- Market: Kwari Market.
+
+Allow future expansion into other markets without redesigning the database.
+
+A shop can belong to one physical location while having multiple textile categories.
+
+---
+
+12. ADMINISTRATOR SYSTEM
+
+Create secure administrative backend functionality.
+
+Administrators should be able to:
+
+User management
+
+- View users.
+- View sellers.
+- Manage user permissions.
+- Suspend accounts.
+- Investigate suspicious activities.
+
+Shop management
+
+- View all shops.
+- View unclaimed shops.
+- View claimed shops.
+- View verified shops.
+- Review ownership claims.
+- Approve or reject claims.
+- Manage shop verification.
+- Suspend or restore shops.
+- Merge duplicate shop records.
+
+Marketplace management
+
+- View buyer requests.
+- Monitor request matching.
+- View seller responses.
+- Investigate reported activity.
+- Manage textile categories.
+- Manage markets and locations.
+
+Contributor management
+
+- Track contributors.
+- Review shop contributions.
+- Maintain contribution history.
+- Prevent fraudulent submissions.
+
+Analytics
+
+- Monitor total shops.
+- Monitor verified sellers.
+- Monitor unclaimed shops.
+- Monitor buyer requests.
+- Monitor responses.
+- Monitor request fulfilment.
+- Identify categories with high demand.
+- Identify market sections with low coverage.
+
+Audit management
+
+Record sensitive administrative actions.
+
+Use role-based administrative permissions.
+
+Not every administrator should automatically have unrestricted access.
+
+---
+
+13. DATABASE DESIGN
+
+Design a normalized, scalable PostgreSQL schema.
+
+Consider the following tables:
+
+Users and permissions
+
+1. profiles
+2. user_roles
+3. admin_roles
+
+Shops and ownership
+
+4. shops
+5. shop_owners
+6. shop_claims
+7. shop_verifications
+8. shop_contributions
+9. shop_categories
+
+Market structure
+
+10. countries
+11. states
+12. cities
+13. markets
+14. market_sections
+
+Textile classification
+
+15. textile_categories
+16. textile_subcategories
+
+Buyer marketplace
+
+17. buyer_requests
+18. request_images
+19. request_matches
+20. buyer_selections
+
+Seller marketplace
+
+21. seller_responses
+22. response_images
+
+Communication
+
+23. notifications
+24. notification_preferences
+25. notification_delivery_logs
+
+Platform management
+
+26. reports
+27. audit_logs
+
+Add other tables where technically necessary.
+
+Ensure:
+
+- Appropriate relationships and foreign keys.
+- Unique constraints.
+- Efficient indexes.
+- Referential integrity.
+- Appropriate deletion rules.
+- Secure data access.
+- Consistent timestamps.
+- Proper handling of nullable fields.
+
+Do not create unnecessary duplicate records.
+
+Keep buyer private information separate from publicly accessible request data.
+
+---
+
+14. SUPABASE SECURITY AND RLS
+
+Security is a core development requirement.
+
+Implement Row Level Security on all relevant tables.
+
+Enforce the following:
+
+1. Buyers can submit requests without seller registration.
+2. Buyers can access their own requests using secure guest authorization.
+3. Sellers can manage only their authorized shops.
+4. Sellers can only respond to matching requests.
+5. Unclaimed shops cannot perform seller actions.
+6. Unverified shops cannot submit offers.
+7. Contributors cannot manage shops merely because they added them.
+8. Sellers cannot access private buyer information before selection.
+9. Only the selected seller receives permitted buyer contact information.
+10. Administrators can access restricted functionality based on assigned roles.
+11. Private verification documents cannot be accessed publicly.
+12. Shop ownership changes must be validated server-side.
+
+Do not rely on frontend checks for security.
+
+Sensitive actions must use trusted backend validation.
+
+Test RLS policies using different user roles.
+
+---
+
+15. IMAGE AND FILE STORAGE
+
+Use Supabase Storage for:
+
+- Buyer reference images.
+- Seller product images.
+- Shop photographs.
+- Ownership evidence.
+- Verification documents.
+
+Implement:
+
+- File type validation.
+- File size restrictions.
+- Image compression.
+- Private and public storage separation.
+- Signed URLs for private files.
+- Secure upload permissions.
+- Appropriate image access policies.
+
+Do not expose sensitive verification evidence through public storage.
+
+---
+
+16. NETWORK PERFORMANCE AND RELIABILITY
+
+KANTINKWARI must be suitable for real Nigerian operating conditions.
+
+Assume:
+
+- Unstable mobile internet.
+- Low-end Android devices.
+- Limited data subscriptions.
+- Intermittent connectivity.
+
+Implement:
+
+- Efficient queries.
+- Pagination.
+- Image optimization.
+- Retry mechanisms.
+- Appropriate caching.
+- Duplicate submission prevention.
+- Graceful error handling.
+- Network recovery.
+- Appropriate loading and error states through the existing frontend integration.
+
+A buyer request should not be accidentally duplicated because a user retries after a network interruption.
+
+A failed upload should not silently produce an incomplete request.
+
+---
+
+17. ANALYTICS AND MARKET INTELLIGENCE
+
+Create a basic but useful analytics system.
+
+Track:
+
+- Total registered users.
+- Total sellers.
+- Total shops.
+- Total unclaimed shops.
+- Total claimed shops.
+- Total verified shops.
+- Total contributors.
+- Total buyer requests.
+- Total seller responses.
+- Average responses per request.
+- Requests with no responses.
+- Request fulfilment rate.
+- Most requested textile categories.
+- Most active market sections.
+- Seller response rates.
+
+The data must come from actual platform activity.
+
+Prepare the architecture for future market-demand analysis.
+
+---
+
+18. FUTURE EXTENSIBILITY
+
+Build KANTINKWARI so that future features can be added without rebuilding the core system.
+
+Potential extensions include:
+
+- More Nigerian markets.
+- More cities and states.
+- Hausa, English and Nigerian Pidgin support.
+- Advanced fabric image recognition.
+- Intelligent textile search.
+- Seller reputation and ratings.
+- Shop discovery and geographical mapping.
+- Advanced marketplace analytics.
+- Delivery coordination.
+- Optional premium seller services.
+- Shop Master integration.
+
+Do not implement expensive external AI services unnecessarily in the first version.
+
+Keep the core architecture independent of any single AI or notification provider.
+
+---
+
+19. DEVELOPMENT PHASES
+
+Implement the project incrementally.
+
+Phase 1: Backend foundation
+
+- Inspect existing project.
+- Configure Supabase.
+- Design database.
+- Implement authentication.
+- Implement roles.
+- Create RLS policies.
+- Configure storage.
+
+Phase 2: Shop directory
+
+- Shop registration.
+- Shop contributions.
+- Unclaimed shop records.
+- Market locations.
+- Textile categories.
+- Shop claiming.
+- Ownership verification.
+
+Phase 3: Buyer request engine
+
+- Guest buyer requests.
+- Secure guest access.
+- Image uploads.
+- Request management.
+- Request lifecycle.
+
+Phase 4: Matching engine
+
+- Category matching.
+- Location matching.
+- Unclaimed-shop discovery.
+- Verified seller eligibility.
+- Duplicate matching prevention.
+
+Phase 5: Seller response system
+
+- Seller offers.
+- Exact and similar matches.
+- Product images.
+- Price and quantity information.
+- Response management.
+
+Phase 6: Buyer selection and privacy
+
+- Offer comparison data.
+- Seller selection.
+- Contact protection.
+- Secure WhatsApp contact initiation.
+
+Phase 7: Notifications
+
+- In-app notifications.
+- WhatsApp integration.
+- Notification preferences.
+- Delivery tracking.
+
+Phase 8: Administration
+
+- Verification management.
+- Shop moderation.
+- User management.
+- Reports.
+- Analytics.
+- Audit logs.
+
+Phase 9: Testing and optimization
+
+- Backend testing.
+- Security testing.
+- RLS testing.
+- Database performance.
+- Android integration.
+- Web integration.
+- Network failure testing.
+- Duplicate submission testing.
+- Ownership authorization testing.
+
+---
+
+20. NON-NEGOTIABLE BUSINESS RULES
+
+These rules must always be respected.
+
+1. The official application name is KANTINKWARI.
+2. KANTINKWARI is a textile request-and-response marketplace.
+3. Buyers can submit requests without registration.
+4. Sellers must register.
+5. Buyers remain anonymous until selecting a seller.
+6. Sellers receive requests relevant to their categories and locations.
+7. Sellers can offer exact matches or similar alternatives.
+8. Contributors can add shops without becoming their owners.
+9. Unclaimed shops participate in marketplace discovery and request coverage.
+10. Unclaimed shops cannot submit offers.
+11. Unclaimed shops cannot contact buyers.
+12. Actual shop owners must claim their businesses.
+13. Shop claiming involves phone verification, GPS evidence and administrator approval.
+14. Ownership and verification are separate concepts.
+15. Only verified active sellers can respond to requests.
+16. Buyer contact information is protected.
+17. WhatsApp is the preferred communication channel.
+18. The initial focus is Kwari Market, Kano.
+19. The architecture must support expansion to other markets.
+
+---
+
+21. HOW TO WORK ON MY EXISTING PROJECT
+
+Before implementing anything:
+
+1. Inspect the complete existing codebase.
+2. Identify the current backend and frontend architecture.
+3. Understand the existing database.
+4. Identify implemented features.
+5. Identify incomplete features.
+6. Identify security problems.
+7. Identify existing UI-to-backend integration points.
+8. Prepare a phased implementation plan.
+
+Do not assume everything needs to be rewritten.
+
+Reuse existing working components.
+
+Do not delete existing functionality without explaining why it must change.
+
+Do not modify my UI design.
+
+Do not claim a feature is complete simply because a form or button exists.
+
+A feature is complete only when its database operations, backend validation, security rules and frontend integration work correctly.
+
+Use proper migrations and test all important workflows.
+
+After each phase, provide a development report showing:
+
+- Completed functionality.
+- Database changes.
+- Backend functions created.
+- Security policies.
+- Tests performed.
+- Known issues.
+- Remaining work.
+
+Do not move to the next major phase without identifying and resolving critical problems in the current phase.
+
+---
+
+FINAL PRODUCT OBJECTIVE
+
+Build KANTINKWARI into a trusted digital network for discovering textile shops and connecting buyers with relevant fabric sellers.
+
+The platform should make it possible for someone who has never visited Kwari Market, or who does not know individual textile traders, to submit a fabric request and receive relevant offers from sellers.
+
+At the same time, KANTINKWARI should gradually build a structured digital directory of physical textile businesses, including shops whose owners have not yet joined the platform.
+
+The system must be secure, scalable, reliable, affordable to operate and designed around the actual behaviour of Nigerian textile buyers and traders.
+
+Build the underlying business system correctly. Do not prioritize visual changes over functional completeness, data integrity and security.
